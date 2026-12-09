@@ -86,6 +86,12 @@ resource "nomad_job" "n8n" {
   jobspec = file("${path.module}/jobs/n8n.nomad.hcl")
 }
 
+# penpot
+
+resource "nomad_job" "penpot" {
+  jobspec = file("${path.module}/jobs/penpot.nomad.hcl")
+}
+
 # Metaspexet
 
 resource "nomad_namespace" "metaspexet" {

@@ -88,6 +88,22 @@
     ];
   };
 
+  fileSystems."/mnt/penpot" = {
+    device = "//u620148-sub6.your-storagebox.de/u620148-sub6";
+    fsType = "cifs";
+    options = [
+      "credentials=${config.age.secrets.penpot-storagebox-credentials.path}"
+      "seal"
+      "uid=1001"
+      "gid=1001"
+      "file_mode=0644"
+      "dir_mode=0755"
+      "nofail"
+      "x-systemd.automount"
+      "x-systemd.idle-timeout=60"
+    ];
+  };
+
   services.nomad.settings.client.host_volume = {
     "docker-socket" = {
       path = "/var/run/docker.sock";
@@ -133,6 +149,11 @@
       path = "/mnt/loki";
       read_only = false;
     };
+
+    "penpot" = {
+      path = "/mnt/penpot";
+      read_only = false;
+    };
   };
 
   age.secrets.immich-storagebox-credentials.file = secretsDir + "/immich-storagebox-credentials.age";
@@ -140,4 +161,5 @@
   age.secrets.apollo-storagebox-credentials.file = secretsDir + "/apollo-storagebox-credentials.age";
   age.secrets.mattermost-storagebox-credentials.file = secretsDir + "/mattermost-storagebox-credentials.age";
   age.secrets.loki-storagebox-credentials.file = secretsDir + "/loki-storagebox-credentials.age";
+  age.secrets.penpot-storagebox-credentials.file = secretsDir + "/penpot-storagebox-credentials.age";
 }

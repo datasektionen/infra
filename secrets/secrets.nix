@@ -80,4 +80,7 @@ in
 
   # Username and password for loki storagebox
   "loki-storagebox-credentials.age".publicKeys = sysadmins ++ nomadClients;
+
+  # Username and password for penpot storagebox
+  "penpot-storagebox-credentials.age".publicKeys = sysadmins ++ nomadClients;
 }
