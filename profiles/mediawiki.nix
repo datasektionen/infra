@@ -20,12 +20,12 @@ in
       # They do however get cached pretty well since we specify the hash so it should take a while
       # before it breaks (which is even worse).
       OpenIDConnect = pkgs.fetchzip {
-        url = "https://extdist.wmflabs.org/dist/extensions/OpenIDConnect-REL1_45-a53e73a.tar.gz";
-        hash = "sha256-8tVgNYYRNCrtmAbv01MOc+XLdURR1SniEKLnsZF5syI=";
+        url = "https://extdist.wmflabs.org/dist/extensions/OpenIDConnect-REL1_45-a6f8232.tar.gz";
+        hash = "sha256-IbbrikMZfuBG6t/4d0YguSn1O/JyAxXwt7L0sivdIj8=";
       };
       PluggableAuth = pkgs.fetchzip {
-        url = "https://extdist.wmflabs.org/dist/extensions/PluggableAuth-REL1_45-8a1b87e.tar.gz";
-        hash = "sha256-JWJZR+CliONkGzeK2sVXIvJix0oXcBbAuTGCwjB33P4=";
+        url = "https://extdist.wmflabs.org/dist/extensions/PluggableAuth-REL1_45-a4f29ad.tar.gz";
+        hash = "sha256-ORp03h7BcxPPYTP7bOtvg9zb1LdkEEkbmFQ2v2iTKZg=";
       };
       VisualEditor = null;
     };
