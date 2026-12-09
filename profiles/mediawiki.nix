@@ -50,6 +50,10 @@ in
       ];
       $wgOpenIDConnect_UseRealNameAsUserName = true;
 
+      // Trust the reverse proxy so MediaWiki sees real client IPs instead of the proxy IP.
+      $wgCdnServersNoPurge = [ '${config.dsekt.addresses.hosts.ares}' ];
+      $wgPasswordAttemptThrottle = [ [ 'count' => 50, 'seconds' => 300 ] ];
+
       $wgGroupPermissions['*']['edit'] = false;
       $wgGroupPermissions['*']['createaccount'] = false;
 
