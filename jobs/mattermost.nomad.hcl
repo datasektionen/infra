@@ -89,7 +89,7 @@ EOH
       }
 
       config {
-        image = "mattermost/mattermost-enterprise-edition:11.2.2"
+        image = "mattermost/mattermost-enterprise-edition:12.1.0"
         ports = ["http", "calls"]
       }
 
