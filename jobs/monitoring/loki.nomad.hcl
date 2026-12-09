@@ -75,13 +75,6 @@ ingester:
   chunk_retain_period: 30s
 schema_config:
   configs:
-    - from: 2025-09-13
-      store: tsdb
-      object_store: s3
-      schema: v13
-      index:
-        prefix: index_
-        period: 24h
     - from: 2026-10-07
       store: tsdb
       object_store: filesystem
@@ -96,13 +89,6 @@ storage_config:
   tsdb_shipper:
     active_index_directory: /loki/tsdb-shipper-active
     cache_location: /loki/tsdb-shipper-cache
-  aws:
-    bucketnames: dsekt-loki
-    endpoint: https://s3.eu-north-1.amazonaws.com
-    access_key_id: {{ .aws_access_key_id }}
-    secret_access_key: {{ .aws_secret_access_key }}
-    insecure: false
-    region: eu-north-1
 {{ end }}
 compactor:
   working_directory: /tmp/loki/tsdb-shipper-compactor
